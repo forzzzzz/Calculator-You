@@ -1,3 +1,327 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    </resources>
+    <string name="app_name">કેલ્ક્યુલેટર</string>
+
+    <string name="clear_button" translatable="false">AC</string>
+    <string name="brackets_button" translatable="false">(&#160;&#160;)</string>
+    <string name="percentage_button" translatable="false">%</string>
+    <string name="division_button" translatable="false">÷</string>
+    <string name="digit_7_button" translatable="false">7</string>
+    <string name="digit_8_button" translatable="false">8</string>
+    <string name="digit_9_button" translatable="false">9</string>
+    <string name="multiplication_button" translatable="false">×</string>
+    <string name="digit_4_button" translatable="false">4</string>
+    <string name="digit_5_button" translatable="false">5</string>
+    <string name="digit_6_button" translatable="false">6</string>
+    <string name="minus_button" translatable="false">–</string>
+    <string name="digit_1_button" translatable="false">1</string>
+    <string name="digit_2_button" translatable="false">2</string>
+    <string name="digit_3_button" translatable="false">3</string>
+    <string name="plus_button" translatable="false">+</string>
+    <string name="digit_0_button" translatable="false">0</string>
+    <string name="dot_button" translatable="false">.</string>
+    <string name="equals_button" translatable="false">=</string>
+    <string name="sqrt" translatable="false">√</string>
+    <string name="pi" translatable="false">π</string>
+    <string name="power" translatable="false">x<sup><small>n</small></sup></string>
+    <string name="factorial" translatable="false">!</string>
+    <string name="ln" translatable="false">ln</string>
+    <string name="log" translatable="false">log</string>
+    <string name="sin" translatable="false">sin</string>
+    <string name="cos" translatable="false">cos</string>
+    <string name="tan" translatable="false">tan</string>
+    <string name="asin" translatable="false">sin<sup><small>-1</small></sup></string>
+    <string name="acos" translatable="false">cos<sup><small>-1</small></sup></string>
+    <string name="atan" translatable="false">tan<sup><small>-1</small></sup></string>
+    <string name="e" translatable="false">e</string>
+    <string name="exp" translatable="false">e<sup><small>x</small></sup></string>
+    <string name="deg" translatable="false">DEG</string>
+    <string name="rad" translatable="false">RAD</string>
+    <string name="absolute" translatable="false">|x|</string>
+
+    <string name="expression_error">ભૂલ</string>
+    <string name="expression_infinity">મૂલ્ય ખૂબ મોટું છે</string>
+
+    <!--Settings-->
+    <string name="theme_selection_text">થીમ</string>
+    <string name="formatting_selection_text">ફોર્મેટિંગ</string>
+    <string name="other_selection_text">અન્ય</string>
+
+    <string name="history_options_menu">ઇતિહાસ સાફ કરો</string>
+    <string name="history_data_menu_copy">કૉપી કરો</string>
+    <string name="history_data_menu_share">શેર કરો</string>
+    <string name="history_data_menu_delete">ડિલીટ કરો</string>
+    <string name="title_history">ઇતિહાસ</string>
+    <string name="title_settings">સેટિંગ્સ</string>
+    <string name="title_about">વિશે</string>
+    <string name="title_select_theme">થીમ પસંદ કરો</string>
+    <string name="title_vibrations">કંપન</string>
+    <string name="title_sound_effects">સાઉન્ડ્સ</string>
+    <string name="title_dynamic_colors">ડાયનેમિક રંગો</string>
+    <string name="title_select_color">રંગ પસંદ કરો</string>
+    <string name="title_precision">ચોકસાઈ</string>
+    <string name="title_max_scientific_notation_digits">વૈજ્ઞાનિક નોંધ</string>
+    <string name="title_separator">વિભાજક</string>
+    <string name="title_decimal_separator">દશાંશ વિભાજક</string>
+    <string name="title_swipes">સ્વાઇપ્સ</string>
+    <string name="title_saving_intermediate_results">પરિણામોનું ઓટોમેટિક સંગ્રહ</string>
+
+    <string name="description_vibrations">કીબોર્ડ બટનો દબાવતા હેપ્ટિક પ્રતિસાદ</string>
+    <string name="description_sound_effects">કીબોર્ડ બટનો દબાવતા સાઉન્ડ ઇફેક્ટ્સ</string>
+    <string name="description_select_theme">લાઇટ અથવા ડાર્ક થીમ પસંદ કરો</string>
+    <string name="description_dynamic_colors">તમારા વૉલપેપર પરથી ડાયનેમિક રંગો</string>
+    <string name="description_select_color">તમારી પસંદગી માટે 60+ રંગો</string>
+    <string name="description_precision">દશાંશ સ્થાનોની સંખ્યા</string>
+    <string name="description_max_scientific_notation_digits">વૈજ્ઞાનિક નોંધના મહત્તમ અંકો</string>
+    <string name="description_separator">ગ્રુપ વિભાજક ચિહ્ન</string>
+    <string name="description_decimal_separator">દશાંશ વિભાજક ચિહ્ન</string>
+    <string name="description_swipes">સ્ક્રીન પર સ્વાઇપ્સ</string>
+    <string name="description_swipes2">મુખ્ય ટેબ્સ</string>
+    <string name="description_swipes3">અંક અને વૈજ્ઞાનિક ફંક્શન્સ</string>
+    <string name="description_saving_intermediate_results">પરિણામોનો ઇતિહાસમાં ઓટોમેટિક સંગ્રહ. સમાન ( = ) બટન વૈકલ્પિક છે</string>
+
+    <string name="theme_element_1">સિસ્ટમ</string>
+    <string name="theme_element_2">લાઇટ</string>
+    <string name="theme_element_3">ડાર્ક</string>
+
+    <string name="separator_element_1">અર્બુદ (કૉમા)</string>
+    <string name="separator_element_2">બિંદુ</string>
+    <string name="separator_element_3">ખાલી સ્થાન</string>
+
+    <!--About-->
+    <string name="help_selection_text">મદદ</string>
+    <string name="support_selection_text">સમર્થન</string>
+    <string name="info_selection_text">એપ માહિતી</string>
+
+    <string name="title_translate">અનુવાદ કરો</string>
+    <string name="title_rate">રેટ કરો</string>
+    <string name="title_donate">દાન કરો</string>
+    <string name="title_email">ઇમેઇલ</string>
+    <string name="title_open_source">ઓપન સોર્સ કોડ</string>
+    <string name="title_licenses">લાઇસન્સ</string>
+    <string name="title_privacy_policy">પ્રાઇવસી નીતિ</string>
+    <string name="title_version_app">વર્ઝન</string>
+
+    <string name="description_translate">Hosted Weblate સાથે અનુવાદમાં મદદ કરો</string>
+    <string name="description_rate">એપ વિશે સમીક્ષા લખો</string>
+    <string name="description_donate">PayPal દ્વારા આ એપને સપોર્ટ કરો</string>
+    <string name="description_email" translatable="false">calculatoryou.help@gmail.com</string>
+    <string name="description_open_source">GitHub પર ઓપન સોર્સ જુઓ</string>
+    <string name="description_licenses">લાઇસન્સ જુઓ</string>
+    <string name="description_privacy_policy">પ્રાઇવસી નીતિ જુઓ</string>
+
+    <string name="love_text">પ્રેમ ❤️થી નહીં, પરંતુ પ્રેમ ❤️થી બનાવેલ</string>
+    <string name="tap_me">અહીં ટૅપ કરો 😊</string>
+
+    <!--Url-->
+    <string name="url_app" translatable="false">https://play.google.com/store/apps/details?id=com.marktka.calculatorYou</string>
+    <string name="url_privacy_policy" translatable="false">https://github.com/forzzzzz/Calculator-You/blob/master/Privacy%20Policy.md</string>
+    <string name="url_open_source" translatable="false">https://github.com/forzzzzz/Calculator-You</string>
+    <string name="url_translate" translatable="false">https://hosted.weblate.org/engage/calculator-you/</string>
+    <string name="url_donate" translatable="false">https://www.paypal.com/donate/?hosted_button_id=GKC26SLPUTQMU</string>
+    <string name="url_email" translatable="false">mailto:calculatoryou.help@gmail.com</string>
+
+    <!--Dialogs-->
+    <string name="clear_history_title">ઇતિહાસ સાફ કરશો?</string>
+    <string name="clear_history_dismiss">રદ કરો</string>
+    <string name="clear_history_clear">સાફ કરો</string>
+    <string name="swipes_cancel">રદ કરો</string>
+    <string name="swipes_ok">બરાબર</string>
+
+    <!--Tool tips-->
+    <string name="options_tool_tip">વધુ વિકલ્પો</string>
+    <string name="arrow_back_tool_tip">પાછળ</string>
+    <string name="copy_text_tool_tip">ટેક્સ્ટ કૉપી કરો</string>
+
+    <!--Other-->
+    <string name="preview_format_text" translatable="false">123456.789123456789123456789123</string>
+    <string name="empty_history">ઇતિહાસ ખાલી છે</string>
+
+    <string name="month_1_date">જાન્યુઆરી</string>
+    <string name="month_2_date">ફેબ્રુઆરી</string>
+    <string name="month_3_date">માર્ચ</string>
+    <string name="month_4_date">એપ્રિલ</string>
+    <string name="month_5_date">મે</string>
+    <string name="month_6_date">જૂન</string>
+    <string name="month_7_date">જુલાઈ</string>
+    <string name="month_8_date">ઑગસ્ટ</string>
+    <string name="month_9_date">સપ્ટેમ્બર</string>
+    <string name="month_10_date">ઑક્ટોબર</string>
+    <string name="month_11_date">નવેમ્બર</string>
+    <string name="month_12_date">ડિસેમ્બર</string>
+
+    <string name="today_date">આજે</string>
+    <string name="yesterday_date">ગઇકાલે</string>
+    <string name="days_ago_2_date">2 દિવસ પહેલા</string>
+    <string name="days_ago_3_date">3 દિવસ પહેલા</string>
+    <string name="days_ago_4_date">4 દિવસ પહેલા</string>
+    <string name="days_ago_5_date">5 દિવસ પહેલા</string>
+    <string name="days_ago_6_date">6 દિવસ પહેલા</string>
+    <string name="days_ago_7_date">7 દિવસ પહેલા</string>
+
+    <!--Converter-->
+    <string name="title_physical_quantity">ભૌતિક રકમ</string>
+    <string name="title_unit">એકમ</string>
+
+    <string name="physical_quantity_length">લંબાઈ</string>
+    <string name="physical_quantity_time">સમય</string>
+    <string name="physical_quantity_mass">ભાર</string>
+    <string name="physical_quantity_temperature">તાપમાન</string>
+    <string name="physical_quantity_speed">ઝડપ</string>
+    <string name="physical_quantity_force">બળ</string>
+    <string name="physical_quantity_energy">ઉર્જા</string>
+    <string name="physical_quantity_power">શક્તિ</string>
+    <string name="physical_quantity_pressure">દબાણ</string>
+    <string name="physical_quantity_volume">આયતન</string>
+    <string name="physical_quantity_area">વિસ્તાર</string>
+    <string name="physical_quantity_density">સાંદ્રતા</string>
+    <string name="physical_quantity_frequency">આવર્તન</string>
+    <string name="physical_quantity_torque">ટોર્ક</string>
+    <string name="physical_quantity_light">પ્રકાશ</string>
+    <string name="physical_quantity_storage">સ્ટોરેજ</string>
+    <string name="physical_quantity_viscosity">ચીકાશ</string>
+    <string name="physical_quantity_angle">કોણ</string>
+    <string name="physical_quantity_fuel">ઇંધણ</string>
+
+    <string name="unit_meter">મીટર</string>
+    <string name="unit_kilometer">કિલોમીટર</string>
+    <string name="unit_centimeter">સેન્ટીમીટર</string>
+    <string name="unit_millimeter">મીલીમીટર</string>
+    <string name="unit_mile">માઇલ</string>
+    <string name="unit_yard">યાર્ડ</string>
+    <string name="unit_foot">ફૂટ</string>
+    <string name="unit_inch">ઇંચ</string>
+    <string name="unit_nautical_mile">નૉટિકલ માઈલ</string>
+
+    <string name="unit_second">સેકન્ડ</string>
+    <string name="unit_minute">મિનિટ</string>
+    <string name="unit_hour">કલાક</string>
+    <string name="unit_day">દિવસ</string>
+    <string name="unit_week">અઠવાડિયું</string>
+
+    <string name="unit_kilogram">કિલોગ્રામ</string>
+    <string name="unit_gram">ગ્રામ</string>
+    <string name="unit_milligram">મિલિગ્રામ</string>
+    <string name="unit_tonne">ટન</string>
+    <string name="unit_pound">પાઉન્ડ</string>
+    <string name="unit_ounce">ઔન્સ</string>
+
+    <string name="unit_celsius">સેલ્સિયસ</string>
+    <string name="unit_fahrenheit">ફૅરેન્હાઇટ</string>
+    <string name="unit_kelvin">કેલ્વિન</string>
+
+    <string name="unit_meter_per_second">મીટર પ્રતિ સેકન્ડ</string>
+    <string name="unit_kilometer_per_hour">કિલોમીટર પ્રતિ કલાક</string>
+    <string name="unit_mile_per_hour">માઇલ પ્રતિ કલાક</string>
+    <string name="unit_knot">નૉટ</string>
+    <string name="unit_feet_per_second">ફૂટ પ્રતિ સેકન્ડ</string>
+
+    <string name="unit_newton">ન્યુટન</string>
+    <string name="unit_kilonewton">કિલોન્યુટન</string>
+    <string name="unit_dyne">ડાઇન</string>
+    <string name="unit_pound_force">પાઉન્ડ-ફોર્સ</string>
+    <string name="unit_ounce_force">ઔન્સ-ફોર્સ</string>
+
+    <string name="unit_joule">જૂલ</string>
+    <string name="unit_kilojoule">કિલોજૂલ</string>
+    <string name="unit_megajoule">મેગાજૂલ</string>
+    <string name="unit_calorie">કૅલરી</string>
+    <string name="unit_kilocalorie">કિલોકૅલરી</string>
+    <string name="unit_grams_of_carbohydrate">કાર્બોહાઇડ્રેટ (ગ્રામ)</string>
+    <string name="unit_grams_of_fat">ચરબી (ગ્રામ)</string>
+    <string name="unit_grams_of_protein">પ્રોટીન (ગ્રામ)</string>
+
+    <string name="unit_watt">વોટ</string>
+    <string name="unit_kilowatt">કિલોવોટ</string>
+    <string name="unit_megawatt">મેગાવોટ</string>
+    <string name="unit_horsepower">હોર્સપાવર</string>
+    <string name="unit_btu_per_hour">BTU પ્રતિ કલાક</string>
+
+    <string name="unit_pascal">પાસ્કલ</string>
+    <string name="unit_kilopascal">કિલોપાસ્કલ</string>
+    <string name="unit_megapascal">મેગાપાસ્કલ</string>
+    <string name="unit_gigapascal">ગિગાપાસ્કલ</string>
+    <string name="unit_bar">બાર</string>
+    <string name="unit_millibar">મિલિબાર</string>
+    <string name="unit_atmosphere">એટમૉસ્ફિયર</string>
+    <string name="unit_psi">PSI</string>
+    <string name="unit_h2o">H2O (પાણીના ઇંચ)</string>
+
+    <string name="unit_milliliter">મિલિલીટર</string>
+    <string name="unit_liter">લિટર</string>
+    <string name="unit_kiloliter">કિલોલીટર</string>
+    <string name="unit_cubic_meter">ઘન મીટર</string>
+    <string name="unit_cubic_centimeter">ઘન સેન્ટીમીટર</string>
+    <string name="unit_cubic_decimeter">ઘન ડેસીમીટર</string>
+    <string name="unit_gallon">ગૅલન</string>
+    <string name="unit_quart">ક્વાર્ટ</string>
+    <string name="unit_pint">પિન્ટ</string>
+    <string name="unit_fluid_ounce">ફ્લુઇડ ઔન્સ</string>
+    <string name="unit_tablespoon">ટેબલસ્પૂન</string>
+    <string name="unit_teaspoon">ટીસ્પૂન</string>
+
+    <string name="unit_square_meter">ચોરસ મીટર</string>
+    <string name="unit_square_kilometer">ચોરસ કિલોમીટર</string>
+    <string name="unit_square_centimeter">ચોરસ સેન્ટીમીટર</string>
+    <string name="unit_square_millimeter">ચોરસ મીલીમીટર</string>
+    <string name="unit_hectare">હેક્ટર</string>
+    <string name="unit_acre">એકર</string>
+    <string name="unit_square_yard">ચોરસ યાર્ડ</string>
+    <string name="unit_square_foot">ચોરસ ફૂટ</string>
+
+    <string name="unit_kilogram_per_cubic_meter">કિલોગ્રામ પ્રતિ ઘન મીટર</string>
+    <string name="unit_gram_per_cubic_centimeter">ગ્રામ પ્રતિ ઘન સેન્ટીમીટર</string>
+    <string name="unit_pound_per_cubic_foot">પાઉન્ડ પ્રતિ ઘન ફૂટ</string>
+    <string name="unit_pound_per_gallon">પાઉન્ડ પ્રતિ ગૅલન</string>
+
+    <string name="unit_hertz">હર્ટ્ઝ</string>
+    <string name="unit_kilohertz">કિલોહર્ટ્ઝ</string>
+    <string name="unit_megahertz">મેગાહર્ટ્ઝ</string>
+    <string name="unit_gigahertz">ગિગાહર્ટ્ઝ</string>
+
+    <string name="unit_newton_meter">ન્યુટન-મીટર</string>
+    <string name="unit_kilonewton_meter">કિલોન્યુટન-મીટર</string>
+    <string name="unit_pound_foot">પાઉન્ડ-ફૂટ</string>
+    <string name="unit_ounce_inch">ઔન્સ-ઇંચ</string>
+
+    <string name="unit_lumen">લ્યુમેન</string>
+    <string name="unit_candela">કેન્ડેલા</string>
+    <string name="unit_lux">લક્સ</string>
+    <string name="unit_footcandle">ફૂટ-કૅન્ડલ</string>
+
+    <string name="unit_bit">બીટ</string>
+    <string name="unit_byte">બાઇટ</string>
+    <string name="unit_kilobit">કિલોબિટ</string>
+    <string name="unit_kilobyte">કિલોબાઇટ</string>
+    <string name="unit_kibibyte">કિબિબાઇટ</string>
+    <string name="unit_megabit">મેગાબિટ</string>
+    <string name="unit_mebibyte">મેબિબાઇટ</string>
+    <string name="unit_megabyte">મેગાબાઇટ</string>
+    <string name="unit_gigabit">ગિગાબિટ</string>
+    <string name="unit_gigabyte">ગિગાબાઇટ</string>
+    <string name="unit_gigibyte">ગિબિબાઇટ</string>
+    <string name="unit_terabit">ટેરાબિટ</string>
+    <string name="unit_terabyte">ટેરાબાઇટ</string>
+    <string name="unit_tebibyte">ટેબિબાઇટ</string>
+    <string name="unit_petabit">પેટાબિટ</string>
+    <string name="unit_petabyte">પેટાબાઇટ</string>
+    <string name="unit_pebibyte">પેબિબાઇટ</string>
+    <string name="unit_exabit">એક્ઝાબિટ</string>
+    <string name="unit_exabyte">એક્ઝાબાઇટ</string>
+    <string name="unit_exbibyte">એક્ઝિબાઇટ</string>
+
+    <string name="unit_pascal_second">પાસ્કલ-સેકન્ડ</string>
+    <string name="unit_centipoise">સેન્ટિપોઈઝ</string>
+    <string name="unit_stoke">સ્ટોક</string>
+    <string name="unit_poiseuille">પોઈઝુઈલે</string>
+
+    <string name="unit_degree">ડિગ્રી</string>
+    <string name="unit_radian">રેડિયન</string>
+    <string name="unit_gradian">ગ્રેડિયન</string>
+    <string name="unit_turn">ટર્ન</string>
+
+    <string name="unit_gallon_us">ગૅલન (યુએસ)</string>
+    <string name="unit_gallon_uk">ગૅલન (યુકે)</string>
+    <string name="unit_barrel">બેરલ</string>
+
+</resources>
