@@ -214,7 +214,7 @@ object NumberFormatter {
         val exp = SpannableStringBuilder(expression)
 
         val typedValue = TypedValue()
-        context.theme.resolveAttribute(com.google.android.material.R.attr.colorPrimary, typedValue, true)
+        context.theme.resolveAttribute(androidx.appcompat.R.attr.colorPrimary, typedValue, true)
         val color = ContextCompat.getColor(context, typedValue.resourceId)
 
         val operators = DefaultOperator.entries.map { it.text } + AdditionalOperator.entries.map { it.text }

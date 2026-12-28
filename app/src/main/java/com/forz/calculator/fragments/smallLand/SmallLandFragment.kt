@@ -8,10 +8,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
+import androidx.activity.OnBackPressedCallback
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import com.forz.calculator.App
-import com.forz.calculator.OnMainActivityListener
 import com.forz.calculator.databinding.FragmentSmallLandBinding
 import com.forz.calculator.fragments.HistoryFragment
 import com.forz.calculator.fragments.adapters.ViewPageAdapter
@@ -32,7 +32,6 @@ import com.forz.calculator.utils.InsertInExpression
 import kotlin.properties.Delegates.notNull
 
 class SmallLandFragment : Fragment(),
-    OnMainActivityListener,
     CalculatorFragment.OnButtonClickListener,
     HistoryFragment.OnButtonClickListener,
     UnitConverterFragment.OnButtonClickListener
@@ -72,6 +71,7 @@ class SmallLandFragment : Fragment(),
         binding.pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 currentItemMainPager = position
+                backPressedCallback.isEnabled = position != CALCULATOR_FRAGMENT
             }
         })
 
@@ -110,6 +110,13 @@ class SmallLandFragment : Fragment(),
         return binding.root
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        backPressedCallback.isEnabled = currentItemMainPager != CALCULATOR_FRAGMENT
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, backPressedCallback)
+    }
+
     override fun onStart() {
         super.onStart()
 
@@ -141,12 +148,9 @@ class SmallLandFragment : Fragment(),
         }
     }
 
-    override fun onBackPressed(): Boolean {
-        return if (currentItemMainPager != CALCULATOR_FRAGMENT) {
+    private val backPressedCallback = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
             binding.pager.setCurrentItem(CALCULATOR_FRAGMENT, true)
-            true
-        } else {
-            false
         }
     }
 

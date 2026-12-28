@@ -7,7 +7,12 @@ import android.content.res.Configuration
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.service.quicksettings.TileService
+import android.view.ViewGroup
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import com.forz.calculator.databinding.ActivityMainBinding
 import com.forz.calculator.fragments.HistoryFragment.Companion.recyclerViewHistoryIsRecreated
@@ -26,9 +31,6 @@ import com.forz.calculator.fragments.largeLand.LargeLandFragment
 import kotlin.properties.Delegates.notNull
 
 
-interface OnMainActivityListener {
-    fun onBackPressed(): Boolean
-}
 
 @Suppress("DEPRECATION")
 @SuppressLint("DiscouragedApi")
@@ -82,7 +84,25 @@ class MainActivity : AppCompatActivity() {
 
 
         super.onCreate(savedInstanceState)
+
+        enableEdgeToEdge()
+
         binding = ActivityMainBinding.inflate(layoutInflater).also { setContentView(it.root) }
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            binding.statusBarBackground.updateLayoutParams {
+                height = bars.top
+            }
+            binding.main.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                leftMargin = bars.left
+                rightMargin = bars.right
+                bottomMargin = bars.bottom
+            }
+            insets
+        }
 
 
         when (resources.configuration.screenLayout and Configuration.SCREENLAYOUT_SIZE_MASK) {
@@ -162,19 +182,6 @@ class MainActivity : AppCompatActivity() {
         super.onDestroy()
 
         recyclerViewHistoryIsRecreated = true
-    }
-
-
-    override fun onBackPressed() {
-        val fragment = supportFragmentManager.findFragmentById(R.id.main)
-        if (fragment is OnMainActivityListener) {
-            val handled = (fragment as OnMainActivityListener).onBackPressed()
-            if (!handled) {
-                super.onBackPressed()
-            }
-        } else {
-            super.onBackPressed()
-        }
     }
 
 
