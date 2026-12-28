@@ -1,7 +1,6 @@
 package com.forz.calculator.settings
 
 import android.annotation.SuppressLint
-import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
 import androidx.appcompat.app.AppCompatActivity
@@ -10,9 +9,11 @@ import android.os.Vibrator
 import android.util.TypedValue
 import android.view.View
 import android.view.ViewTreeObserver
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.forz.calculator.App
 import com.forz.calculator.utils.NumberFormatter
@@ -62,7 +63,7 @@ class SettingsActivity : AppCompatActivity() {
     @SuppressLint("DiscouragedApi")
     override fun onCreate(savedInstanceState: Bundle?) {
         preferences = Preferences(this)
-        vibrator = this.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        vibrator = this.getSystemService(VIBRATOR_SERVICE) as Vibrator
 
         if (!isDynamicColor){
             setTheme(resources.getIdentifier(preferences.getColor(), "style", packageName))
@@ -72,11 +73,21 @@ class SettingsActivity : AppCompatActivity() {
 
         val typedValue = TypedValue()
         this.theme.resolveAttribute(com.google.android.material.R.attr.colorSurface, typedValue, true)
-        window.statusBarColor = ContextCompat.getColor(this, typedValue.resourceId)
 
 
         super.onCreate(savedInstanceState)
+
+        enableEdgeToEdge()
+
         binding = ActivitySettingsBinding.inflate(layoutInflater).also { setContentView(it.root) }
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
 
 
         val themeMap = mapOf(-1 to R.id.chooseThemeAutoButton, 1 to R.id.chooseThemeLightButton, 2 to R.id.chooseThemeDarkButton)

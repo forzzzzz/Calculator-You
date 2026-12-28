@@ -18,7 +18,6 @@ import com.forz.calculator.AboutActivity
 import com.forz.calculator.App
 import com.forz.calculator.utils.HapticAndSound
 import com.forz.calculator.MainActivity
-import com.forz.calculator.OnMainActivityListener
 import com.forz.calculator.R
 import com.forz.calculator.databinding.FragmentLandBinding
 import com.forz.calculator.history.HistoryService
@@ -42,10 +41,10 @@ import com.forz.calculator.settings.Config.autoSavingResults
 import com.forz.calculator.utils.InsertInExpression
 import com.google.android.material.tabs.TabLayoutMediator
 import kotlin.properties.Delegates.notNull
+import androidx.activity.OnBackPressedCallback
 
 @Suppress("DEPRECATION")
 class MainLandFragment : Fragment(),
-    OnMainActivityListener,
     CalculatorFragment.OnButtonClickListener,
     HistoryFragment.OnButtonClickListener,
     UnitConverterFragment.OnButtonClickListener
@@ -106,6 +105,7 @@ class MainLandFragment : Fragment(),
         binding.calculatorViewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 currentItemMainPager = position
+                backPressedCallback.isEnabled = position != CALCULATOR_FRAGMENT
             }
         })
 
@@ -193,6 +193,13 @@ class MainLandFragment : Fragment(),
         return binding.root
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        backPressedCallback.isEnabled = currentItemMainPager != CALCULATOR_FRAGMENT
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, backPressedCallback)
+    }
+
     override fun onStart() {
         super.onStart()
 
@@ -226,12 +233,9 @@ class MainLandFragment : Fragment(),
         }
     }
 
-    override fun onBackPressed(): Boolean {
-        return if (currentItemMainPager != CALCULATOR_FRAGMENT) {
+    private val backPressedCallback = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
             binding.calculatorViewPager.setCurrentItem(CALCULATOR_FRAGMENT, true)
-            true
-        } else {
-            false
         }
     }
 

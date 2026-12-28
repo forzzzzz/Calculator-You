@@ -3,8 +3,10 @@ package com.forz.calculator
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.TypedValue
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.forz.calculator.databinding.ActivityLicensesBinding
 import com.forz.calculator.licenses.License
@@ -33,11 +35,21 @@ class LicensesActivity : AppCompatActivity() {
 
         val typedValue = TypedValue()
         this.theme.resolveAttribute(com.google.android.material.R.attr.colorSurface, typedValue, true)
-        window.statusBarColor = ContextCompat.getColor(this, typedValue.resourceId)
 
 
         super.onCreate(savedInstanceState)
+
+        enableEdgeToEdge()
+
         binding = ActivityLicensesBinding.inflate(layoutInflater).also { setContentView(it.root) }
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
 
 
         adapter = LicenseAdapter(this, object : LicenseActionListener {

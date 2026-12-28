@@ -2,15 +2,16 @@ package com.forz.calculator
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.graphics.drawable.AnimatedVectorDrawable
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.MotionEvent
 import android.widget.ImageView
+import androidx.activity.enableEdgeToEdge
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.forz.calculator.databinding.ActivityAboutBinding
 import com.forz.calculator.settings.Config
 import com.forz.calculator.settings.Preferences
@@ -35,11 +36,21 @@ class AboutActivity : AppCompatActivity() {
 
         val typedValue = TypedValue()
         this.theme.resolveAttribute(com.google.android.material.R.attr.colorSurface, typedValue, true)
-        window.statusBarColor = ContextCompat.getColor(this, typedValue.resourceId)
 
 
         super.onCreate(savedInstanceState)
+
+        enableEdgeToEdge()
+
         binding = ActivityAboutBinding.inflate(layoutInflater).also { setContentView(it.root) }
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
 
         binding.versionText.text = getAppVersionName()
 
@@ -126,12 +137,6 @@ class AboutActivity : AppCompatActivity() {
     }
 
     private fun getAppVersionName(): String {
-        return try {
-            val packageInfo = packageManager.getPackageInfo(packageName, 0)
-            packageInfo.versionName
-        } catch (e: PackageManager.NameNotFoundException) {
-            e.printStackTrace()
-            "Unknown"
-        }
+        return BuildConfig.VERSION_NAME
     }
 }
