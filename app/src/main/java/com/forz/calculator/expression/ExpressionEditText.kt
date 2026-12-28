@@ -11,6 +11,10 @@ import com.forz.calculator.settings.Config.decimalSeparatorSymbol
 import com.forz.calculator.settings.Config.groupingSeparatorSymbol
 
 class ExpressionEditText(context: Context, attrs: AttributeSet) : AppCompatEditText(context, attrs) {
+
+    init {
+        importantForAutofill = IMPORTANT_FOR_AUTOFILL_NO
+    }
     private var isUpdating = false
 
     override fun onSelectionChanged(selStart: Int, selEnd: Int) {
@@ -47,6 +51,8 @@ class ExpressionEditText(context: Context, attrs: AttributeSet) : AppCompatEditT
         }
         isUpdating = false
     }
+
+    override fun getAutofillType(): Int = AUTOFILL_TYPE_NONE
 
     private fun formatExpression(inputEditText: ExpressionEditText, context: Context){
         val string = inputEditText.text.toString()
